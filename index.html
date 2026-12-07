@@ -162,7 +162,7 @@ h2{font-size:12px;margin:22px 0 10px}
   var SUPABASE_ANON_KEY="sb_publishable_ZjNJcwsO44vExIEe8xLuAA_OZGSbNeq";
   /* 프로필: name은 비워 두면 handle만 보여요. kakao·bgm은 비워 두면 표시/재생하지 않아요 */
   var PROFILE={name:"", handle:"@celestial", bio:"",
-    music:"https://music.apple.com/kr/playlist/0-56-3-4/pl.u-AkAmPl3c20LpV5G",            /* 예: "" */
+    link:"https://music.apple.com/kr/playlist/0-56-3-4/pl.u-AkAmPl3c20LpV5G", linkLabel:"music",   /* 버튼 링크와 버튼에 보일 글자 (예: link:"https://open.kakao.com/o/xxxx", linkLabel:"kakaotalk") */
     bgm:"/bgm/bgm.mp3"};             /* 예: "/bgm/bgm.mp3" (파일을 bgm 폴더에 넣어야 해요) */
   var NICK="angel";    /* 닉네임을 비우고 질문했을 때 표시되는 기본 이름 */
   /* ========================================= */
@@ -256,7 +256,8 @@ h2{font-size:12px;margin:22px 0 10px}
       '<div class="q"><p class="who"><span class="av">'+I.anon+'</span>'+esc(q.nick)+'님의 질문</p><p class="body">'+esc(q.body)+'</p></div>'+
       '<p class="ans">'+esc(q.answer)+'</p>'+
       '</div></article>';}).join(""):'<p class="empty">'+(S.loading?'불러오는 중…':'아직 답변이 없어요.')+'</p>';
-    var kk=PROFILE.kakao?'<a class="btn line" href="'+esc(PROFILE.kakao)+'" target="_blank" rel="noopener noreferrer">kakaotalk</a>':'';
+    var lk=PROFILE.link||PROFILE.kakao;   /* kakao 는 예전 설정 이름 (그대로 써도 돼요) */
+    var kk=lk?'<a class="btn line" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer">'+esc(PROFILE.linkLabel||"link")+'</a>':'';
     return '<div class="top"><b>프로필</b><button class="ic" id="share" aria-label="프로필 공유">'+I.share+'</button></div>'+
       '<section class="prof"><div>'+(PROFILE.name?'<p class="nm">'+esc(PROFILE.name)+'</p>':'')+'<p class="id'+(PROFILE.name?'':' solo')+'">'+esc(PROFILE.handle)+'</p><p class="bio">'+esc(PROFILE.bio)+'</p>'+
       '</div>'+
