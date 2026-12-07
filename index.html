@@ -161,10 +161,10 @@ h2{font-size:12px;margin:22px 0 10px}
   var SUPABASE_URL="https://YOUR-PROJECT.supabase.co";
   var SUPABASE_ANON_KEY="YOUR-ANON-KEY";
   /* 프로필: name은 비워 두면 handle만 보여요. kakao·bgm은 비워 두면 표시/재생하지 않아요 */
-  var PROFILE={name:"", handle:"@yourhandle", bio:"한 줄 소개를 적어 주세요",
-    kakao:"",            /* 예: "https://open.kakao.com/o/xxxx" */
+  var PROFILE={name:"", handle:"@celestial", bio:"",
+    music:"",            /* 예: "https://music.apple.com/kr/playlist/0-56-3-4/pl.u-AkAmPl3c20LpV5G" */
     bgm:""};             /* 예: "/bgm/bgm.mp3" (파일을 bgm 폴더에 넣어야 해요) */
-  var NICK="no name";    /* 닉네임을 비우고 질문했을 때 표시되는 기본 이름 */
+  var NICK="angel";    /* 닉네임을 비우고 질문했을 때 표시되는 기본 이름 */
   /* ========================================= */
 
   var AVATAR_DEFAULT="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#e5e5e5"/><circle cx="40" cy="31" r="14" fill="#fff"/><path d="M12 80c0-16 12-26 28-26s28 10 28 26z" fill="#fff"/></svg>');
@@ -291,7 +291,7 @@ h2{font-size:12px;margin:22px 0 10px}
   function pinAdmin(){
     var c=S.comments.slice().sort(function(a,b){return b.at-a.at}).map(function(c){return '<div class="row2" style="margin:0;padding:8px 0;gap:10px;align-items:flex-start;border-top:1px solid var(--line)"><span style="min-width:0;white-space:pre-line">'+esc(c.body)+'</span><button class="lk d" data-p="cdel" data-cid="'+c.id+'">삭제</button></div>'}).join("");
     return '<div class="box"><textarea id="pt" rows="2" aria-label="고정글 문구" style="margin-top:0">'+esc(S.pin.text)+'</textarea><div class="row2"><span class="cnt">피드에 고정되는 문구</span><button class="btn sm" data-p="pinsave">저장</button></div></div>'+
-      '<h2>구인글(댓글) '+S.comments.length+'</h2><div class="box"><textarea id="cnew" rows="5" placeholder="구인글을 작성하세요" aria-label="구인글 작성" style="margin-top:0"></textarea><div class="row2"><span class="cnt">고정글을 열면 댓글로 보여요</span><button class="btn sm" data-p="cadd">등록</button></div>'+c+'</div>';
+      '<h2>댓글 '+S.comments.length+'</h2><div class="box"><textarea id="cnew" rows="5" placeholder="고정글을 작성하세요" aria-label="피드 작성" style="margin-top:0"></textarea><div class="row2"><span class="cnt">고정글을 열면 댓글로 보여요</span><button class="btn sm" data-p="cadd">등록</button></div>'+c+'</div>';
   }
 
   function profAdmin(){
